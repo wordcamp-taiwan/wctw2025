@@ -35,6 +35,15 @@ wp-config.php
 # htaccess
 /.htaccess
 
+# macOS
+Icon
+Icon\r
+Icon*
+**/Icon
+**/Icon\r
+**/Icon*
+.DS_Store
+
 # All plugins
 #
 # Note: If you wish to whitelist plugins,
@@ -46,3 +55,6 @@ wp-config.php
 # Note: If you wish to whitelist themes,
 # uncomment the next line
 #/wp-content/themes
+
+# node_modules
+node_modules

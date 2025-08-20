@@ -1,0 +1,50 @@
+// Colors
+$color-primary: #004e92;
+$color-secondary: #3399ff;
+$color-tertiary: #00f7ff;
+$color-accent: #003366;
+
+$color-white: #ffffff;
+$color-black: #000000;
+$color-gray-light: #f9f9f9;
+$color-gray: #666;
+$color-gray-dark: #1d1e22;
+
+// Gradients
+$gradient-primary: linear-gradient(135deg, $color-accent, $color-secondary, $color-white);
+$gradient-wave: linear-gradient(120deg, $color-tertiary, $color-primary, $color-tertiary);
+$gradient-sky: linear-gradient(to bottom, #87CEEB, #B0E0E6);
+
+// Sunset colors
+$sunset-core: rgba(249,249,28,1);
+$sunset-warm: rgba(247,214,46,1);
+$sunset-glow: rgba(248,200,95,1);
+$sunset-deep: rgba(201,165,132,1);
+$sunset-horizon: rgba(212,87,43,0.9);
+
+// Glass effect
+$glass-bg: rgba(255, 255, 255, 0.2);
+$glass-border: rgba(255, 255, 255, 0.3);
+$glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+
+// Spacing
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2rem;
+$spacing-xl: 3rem;
+
+// Border radius
+$border-radius-sm: 12px;
+$border-radius-md: 16px;
+$border-radius-lg: 20px;
+
+// Breakpoints
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 992px;
+
+// Animation durations
+$duration-fast: 4s;
+$duration-medium: 10s;
+$duration-slow: 18s;
+$duration-ship: 25s;

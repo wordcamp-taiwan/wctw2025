@@ -1,0 +1,72 @@
+// Sponsors table layout
+table.sponsors-table {
+  tr td, 
+  tr th {
+    text-align: center;
+  }
+}
+
+table {
+  border-collapse: collapse;
+}
+
+// Responsive sponsors table
+@include respond-below($breakpoint-desktop) {
+  table.sponsors-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    display: block;
+    position: relative;
+
+    td:empty:before {
+      content: "\00a0";
+    }
+
+    th,
+    td {
+      margin: 0;
+      vertical-align: top;
+    }
+
+    thead {
+      display: block;
+      float: left;
+      border: 0;
+      border-right: 1px solid $color-gray-dark;
+
+      tr {
+        display: block;
+        padding: 0 5px 0 0;
+
+        th::before {
+          content: "\00a0";
+        }
+      }
+    }
+
+    tbody {
+      display: block;
+      width: auto;
+      position: relative;
+      overflow-x: auto;
+      white-space: nowrap;
+
+      tr {
+        display: inline-block;
+        vertical-align: top;
+        border-bottom: none;
+        padding: 0 10px;
+      }
+    }
+
+    th {
+      display: block;
+    }
+
+    td {
+      display: block;
+      min-height: 4em;
+    }
+  }
+}

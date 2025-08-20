@@ -1,0 +1,26 @@
+/*!
+ * WordCamp Taiwan 2025 活動網站樣式
+ * Built with @wordpress/scripts for WordPress development
+ */
+
+// 1. Abstracts
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+// 2. Base styles (none currently needed)
+
+// 3. Components
+@import 'components/utilities';
+@import 'components/glass-card';
+@import 'components/wave-effects';
+@import 'components/kaohsiung-scene';
+@import 'components/ship-effect';
+@import 'components/sunset-background';
+
+// 4. Layout modules
+@import 'layouts/schedule-grid';
+@import 'layouts/sponsors-table';
+
+// 5. Pages (none currently)
+
+// 6. Vendors (none currently)

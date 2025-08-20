@@ -1,0 +1,63 @@
+// Sunset background generator
+.sunset-background {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #3b4371; // Fallback color
+  height: 180px; // Mobile-first height
+
+  @include respond-above($breakpoint-tablet) {
+    height: 35vh;
+    min-height: 220px;
+    max-height: 300px;
+  }
+
+  // Multi-layer sunset gradient
+  &::before {
+    content: '';
+    @include absolute-fill;
+    z-index: 1;
+    border-radius: 0;
+    background-image: 
+      // Sun halo (top layer)
+      radial-gradient(
+        circle at 90% 20%, 
+        rgba(254,255,255,0.8) 5%, 
+        rgba(236,255,0,1) 10%, 
+        rgba(253,50,41,1) 25%, 
+        rgba(243,0,0,1) 40%, 
+        rgba(93,0,0,1) 100%
+      ),
+      // Sun core
+      radial-gradient(
+        circle at 90% 20%, 
+        rgba(242,248,247,1) 0%, 
+        $sunset-core 3%, 
+        $sunset-warm 8%, 
+        $sunset-glow 12%, 
+        $sunset-deep 30%, 
+        rgba(115,130,133,1) 51%, 
+        rgba(46,97,122,1) 85%, 
+        rgba(24,75,106,1) 100%
+      ),
+      // Horizon glow
+      linear-gradient(
+        to top, 
+        $sunset-horizon 0%, 
+        rgba(246,149,52,0.8) 20%, 
+        rgba(24,75,106,0) 100%
+      ),
+      // Sky base
+      linear-gradient(
+        to top, 
+        rgba(249,251,240,1) 10%, 
+        rgba(215,253,254,1) 20%, 
+        rgba(167,222,253,1) 40%, 
+        rgba(110,175,255,1) 100%
+      );
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    background-position: 0 0, 0 0, 0 0, 0 0;
+    background-repeat: no-repeat;
+    opacity: 0.5;
+  }
+}

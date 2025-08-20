@@ -1,0 +1,565 @@
+.gradient-text {
+	background: linear-gradient(135deg, #003366, #3399ff, #ffffff);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	color: transparent;
+}
+
+.blur-overlay {
+	background: rgba(255, 255, 255, 0.2);
+	border-radius: 16px;
+	padding: 1.5rem;
+}
+
+.frosted-glass {
+	background-color: rgba(255, 255, 255, 0.2);
+/* 這邊是透明關鍵 */
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	border-radius: 16px;
+	padding: 2rem;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+	z-index: 1;
+	position: relative;
+}
+
+.wave-section {
+	position: relative;
+	overflow: hidden;
+	height: 200px;
+	background: #004e92;
+}
+
+.wave-section::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 200%;
+	height: 100%;
+	background: radial-gradient(circle at 50% 50%, #00f7ff44 0%, transparent 70%);
+	animation: waveMove 5s linear infinite;
+	opacity: .6;
+	z-index: 0;
+}
+
+.wave-section > * {
+	position: relative;
+	z-index: 1;
+	color: white;
+/* 可視化用 */
+}
+
+@keyframes waveMove {
+	0% {
+		transform: translateX(0);
+	}
+	
+	100% {
+		transform: translateX(-50%);
+	}
+}
+
+.text-wave-effect {
+	font-size: 3rem;
+	font-weight: bold;
+	color: white;
+	background: linear-gradient(120deg, #00f7ff, #004e92, #00f7ff);
+	background-size: 200% auto;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	animation: wave-text-glow 4s linear infinite;
+}
+
+@keyframes wave-text-glow {
+	to {
+		background-position: -200% center;
+	}
+}
+
+.schedule-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 16px;
+	padding: 1rem;
+}
+
+.agenda-card {
+	background: #f9f9f9;
+	border: 2px solid #004e92;
+	border-radius: 12px;
+	padding: 16px;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+	font-family: sans-serif;
+}
+
+.agenda-card .time {
+	font-weight: bold;
+	font-size: 1.1rem;
+	color: #004e92;
+	margin-bottom: 6px;
+}
+
+.agenda-card .day {
+	font-size: .95rem;
+	color: #666;
+	margin-bottom: 6px;
+}
+
+.agenda-card .content {
+	font-size: 1rem;
+	line-height: 1.4;
+}
+
+/* --- 無縫版海浪動畫 (修正斷點問題) --- */
+.wp-block-wave-animation {
+	position: relative;
+	overflow: hidden;
+}
+
+/**
+ * 偽元素共用樣式
+ * 修正重點：將動畫速度曲線從 ease-in-out 改為 linear。
+ */
+.wp-block-wave-animation::before,
+.wp-block-wave-animation::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	width: 200%;
+	height: 200px;
+	border-radius: 100%;
+/* 修正：改為 linear，確保動畫全程勻速，達成無縫循環 */
+	animation: wave-animation linear infinite;
+}
+
+.wp-block-wave-animation::before {
+	background-color: #0099ff99;
+	z-index: 10;
+	bottom: -150px;
+	animation-duration: 18s;
+	opacity: .7;
+}
+
+.wp-block-wave-animation::after {
+	background-color: #e0f7ffcc;
+	z-index: 11;
+	bottom: -165px;
+	animation-duration: 12s;
+	animation-direction: reverse;
+}
+
+/**
+ * 共用的動畫 Keyframe
+ * 修正重點：因為是線性動畫，中間的 50% 步驟已不需要，可簡化為 from/to。
+ */
+@keyframes wave-animation {
+	from {
+	/* from 等同於 0% */
+		transform: translateX(0);
+	}
+	
+	to {
+	/* to 等同於 100% */
+		transform: translateX(-50%);
+	}
+}
+
+/**
+ * WordCamp Kaohsiung 港都動態場景 (藝術最終版)
+ * 版本：v5.0 - 移除白雲，海浪改為非線性變速動畫
+ */
+/* 1. 場景主體 (套用在「群組」或「間距」區塊)
+ * --------------------------------------------
+ * - 移除雲的多重背景，還原為單純的天空。
+ */
+.kaohsiung-scene {
+	position: relative;
+	overflow: hidden;
+	padding: 0;
+	line-height: 0;
+/* 你可以自由設定場景高度 */
+	background: linear-gradient(to bottom, #87CEEB, #B0E0E6);
+}
+
+/* 2. 太陽 (使用 ::before 偽元素) - 維持不變 */
+.kaohsiung-scene::before {
+	content: '';
+	position: absolute;
+	top: 30px;
+	right: 40px;
+	z-index: 2;
+	background: radial-gradient(circle at center, #FFD93B 60%, #FFB800 100%);
+	border-radius: 50%;
+	box-shadow: 0 0 15px 5px rgba(255, 217, 59, 0.5), 0 0 35px 20px rgba(255, 184, 0, 0.3);
+}
+
+/* 3. 海浪 (使用 ::after 偽元素) - 更真實感 */
+.kaohsiung-scene::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	bottom: -30px;
+/* 調整起始位置 */
+	width: 300%;
+/* 放大寬度以實現更好的橫向移動感 */
+	height: 75px;
+	z-index: 5;
+/* 多重漸層模擬不同層次的波浪和光影 */
+	background: /* 主體海浪顏色 */
+/* 模擬反光 */
+/* 模擬陰影 */
+linear-gradient(to top, rgba(30, 144, 255, 0.7) 60%, transparent 70%), linear-gradient(to top, rgba(255, 255, 255, 0.2) 50%, transparent 60%), linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 50%, transparent 60%), rgba(41, 182, 246, 0.8);
+/* 基底水色 */
+	background-repeat: repeat-x;
+	background-size: /* 主體波浪大小 */
+/* 反光波浪大小 */
+/* 陰影波浪大小 */
+200px 80px, 150px 60px, 180px 70px, auto;
+	background-position: /* 主體波浪初始位置 */
+/* 反光波浪初始位置 */
+/* 陰影波浪初始位置 */
+0 100%, 50px 105%, -30px 108%, 0 100%;
+/* 使用 clip-path 創建更不規則的波浪頂部 */
+	clip-path: polygon(0% 40%, 10% 35%, 25% 45%, 40% 38%, 60% 42%, 75% 30%, 90% 40%, 100% 35%, 100% 100%, 0% 100%);
+/* 應用多層動畫，模擬不同速度的波浪 */
+	animation: wave-move-main 10s linear infinite, wave-move-reflect 13s linear infinite reverse, wave-move-shadow 11s linear infinite;
+}
+
+/* 4. 動畫 Keyframes - 更複雜的海浪動畫 */
+@keyframes wave-move-main {
+	from {
+		transform: translateX(0);
+	}
+	
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+@keyframes wave-move-reflect {
+	from {
+		transform: translateX(0);
+	}
+	
+	to {
+		transform: translateX(-60%);
+	}
+}
+
+@keyframes wave-move-shadow {
+	from {
+		transform: translateX(0);
+	}
+	
+	to {
+		transform: translateX(-55%);
+	}
+}
+
+/* 3. 輪船的容器 (套用在「間距」區塊) */
+.wctw-ship-effect {
+	position: relative;
+	height: 300px;
+/* 你可以自由調整這個高度 */
+	z-index: 10;
+	animation: ship-float 25s ease-in-out infinite;
+}
+
+/* 4. 輪船的船身 (Hull) - 使用 ::before */
+.wctw-ship-effect::before {
+	content: '';
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 50%;
+	z-index: 10;
+	background-color: #2cd0d0;
+/* 紅色的反轉色 */
+	filter: brightness(0) invert(1);
+/* 將背景轉回紅色，Logo 轉成白色 */
+	background-image: url('https://taiwan.wordcamp.org/2025/files/2025/06/Copy-of-woocommerce-logo-color-black@2x-2.png');
+	background-size: 100px;
+	background-repeat: no-repeat;
+	background-position: 75% 50%;
+/* 使用不對稱圓角塑造出船頭和船尾 */
+	border-radius: 80px 20px 20px 80px;
+}
+
+/* 5. 輪船的甲板和煙囪 - 使用 ::after */
+.wctw-ship-effect::after {
+	content: '';
+	position: absolute;
+	bottom: 50%;
+	left: 40%;
+	width: 50%;
+	height: 45%;
+	z-index: 9;
+	background-color: #f5f5f5;
+/* 用漸層畫出窗戶 */
+	background-image: repeating-radial-gradient(circle at center, #003366 0, #003366 5px, transparent 5px, transparent 18px);
+	background-size: auto 12px;
+	background-position: 15px 50%;
+/* 用 box-shadow 畫出煙囪 */
+	box-shadow: 30px -35px 0 0 #546E7A;
+/* 甲板也做不對稱圓角，呼應船體 */
+	border-radius: 40px 15px 15px 15px;
+}
+
+/* 輪船的漂浮動畫 */
+@keyframes ship-float {
+	0% {
+		transform: translateX(-100%) translateY(5px);
+	}
+	
+	50% {
+		transform: translateX(50vw) translateY(-5px);
+	}
+	
+	100% {
+		transform: translateX(110vw) translateY(5px);
+	}
+}
+
+/* === 6. 冒煙效果（用 span 元素製作煙霧） === */
+.wctw-ship-effect .smoke {
+	position: absolute;
+	bottom: 90%;
+	left: 72%;
+	width: 20px;
+	height: 20px;
+	z-index: 15;
+	pointer-events: none;
+}
+
+.wctw-ship-effect .smoke span {
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	width: 15px;
+	height: 15px;
+	background: rgba(255, 255, 255, 0.6);
+	border-radius: 50%;
+	transform: translateX(-50%);
+	animation: smoke-rise 4s ease-in-out infinite;
+}
+
+.wctw-ship-effect .smoke span:nth-child(2) {
+	animation-delay: 2s;
+}
+
+@keyframes smoke-rise {
+	0% {
+		transform: translateX(-50%) translateY(0) scale(1);
+		opacity: .8;
+	}
+	
+	50% {
+		transform: translateX(-60%) translateY(-30px) scale(1.3);
+		opacity: .4;
+	}
+	
+	100% {
+		transform: translateX(-70%) translateY(-60px) scale(1.6);
+		opacity: 0;
+	}
+}
+
+/**
+ * 華麗日落背景產生器 (最終獨立版)
+ * 版本：手機/桌機雙版本 RWD 高度
+ */
+/* 主容器，請將這個 class 套用在你的「群組」區塊上 */
+.sunset-background {
+	position: relative;
+	width: 100%;
+	overflow: hidden;
+	background: #3b4371;
+/* 從日落漸層中取一個深色當備用背景 */
+/* RWD 高度設定 (手機優先) */
+/* 預設為手機的高度：設定一個較短的固定值 */
+	height: 180px;
+}
+
+/* --- 媒體查詢：當螢幕寬度大於 768px 時 (平板與桌機) --- */
+@media (min-width: 768px) {
+	.sunset-background {
+	/* 套用更適合大螢幕的彈性高度 */
+		height: 35vh;
+		min-height: 220px;
+		max-height: 300px;
+	}
+}
+
+/* 使用偽元素來承載所有背景圖層 */
+.sunset-background::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 1;
+	border-radius: 0;
+/* 確保是長方形 */
+/* 華麗的多重背景漸層 */
+	background-image: /* 1. 太陽光暈 (最上層) */
+/* 2. 太陽核心 */
+/* 3. 地平線霞光 */
+/* 4. 天空 (最底層) */
+radial-gradient(circle at 90% 20%, rgba(254,255,255,0.8) 5%, rgba(236,255,0,1) 10%, rgba(253,50,41,1) 25%, rgba(243,0,0,1) 40%, rgba(93,0,0,1) 100%), radial-gradient(circle at 90% 20%, rgba(242,248,247,1) 0%, rgba(249,249,28,1) 3%, rgba(247,214,46,1) 8%, rgba(248,200,95,1) 12%, rgba(201,165,132,1) 30%, rgba(115,130,133,1) 51%, rgba(46,97,122,1) 85%, rgba(24,75,106,1) 100%), linear-gradient(to top, rgba(212,87,43,0.9) 0%, rgba(246,149,52,0.8) 20%, rgba(24,75,106,0) 100%), linear-gradient(to top, rgba(249,251,240,1) 10%, rgba(215,253,254,1) 20%, rgba(167,222,253,1) 40%, rgba(110,175,255,1) 100%);
+/* 確保每一層背景都填滿容器 */
+	background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+	background-position: 0 0, 0 0, 0 0, 0 0;
+	background-repeat: no-repeat;
+	opacity: .5;
+}
+
+.text-on-scene {
+	color: #FFFFFF;
+/* 設定文字為純白色 */
+	font-weight: bold;
+/* 建議使用粗體，增加易讀性 */
+/* 關鍵！加上一層柔和的深色陰影來突顯文字 */
+/* 參數：X偏移 Y偏移 模糊半徑 陰影顏色 */
+	text-shadow: 2px 2px 8px rgba(0, 20, 40, 0.7);
+}
+
+.frosted-glass {
+	background-color: rgba(255, 255, 255, 0.2);
+/* 半透明白色背景 */
+/* 關鍵：背景模糊效果 */
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	border-radius: 16px;
+	padding: 2rem;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* 放在毛玻璃卡片上的文字，可以考慮用深色，對比更強 */
+.frosted-glass .text-inside {
+	color: #003366;
+/* 深海軍藍，與場景呼應 */
+	text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.5);
+/* 加上一點亮色陰影增加立體感 */
+}
+
+/*毛玻璃效果/
+/* Glassmorphism Card 樣式 */
+.glass-card {
+	width: 240px;
+	background: rgba(255, 255, 255, 0.15);
+/* Safari 支援 */
+	border-radius: 20px;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.1), inset 0 0 20px 10px rgba(255, 255, 255, 1);
+	position: relative;
+	overflow: hidden;
+	z-index: 1;
+}
+
+/* 上方光線 */
+.glass-card::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 1px;
+	background: linear-gradient(90deg,
+    transparent,
+    rgba(255, 255, 255, 0.8),
+    transparent);
+	z-index: 2;
+}
+
+/* 左側光線 */
+.glass-card::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 1px;
+	height: 100%;
+	background: linear-gradient(180deg,
+    rgba(255, 255, 255, 0.8),
+    transparent,
+    rgba(255, 255, 255, 0.3));
+	z-index: 2;
+}
+
+/*招募贊助商*/
+table.sponsors-table tr td,table tr th {
+	text-align: center;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+@media only screen and (max-width: 992px) {
+	table.sponsors-table {
+		width: 100%;
+		border-collapse: collapse;
+		border-spacing: 0;
+		display: block;
+		position: relative;
+	/* sort out borders */
+	}
+	
+	table.sponsors-table td:empty:before {
+		content: "\00a0";
+	}
+	
+	table.sponsors-table th,
+				  table.sponsors-table td {
+		margin: 0;
+		vertical-align: top;
+	}
+	
+	table.sponsors-table thead {
+		display: block;
+		float: left;
+	}
+	
+	table.sponsors-table thead tr {
+		display: block;
+		padding: 0 5px 0 0;
+	}
+	
+	table.sponsors-table thead tr th::before {
+		content: "\00a0";
+	}
+	
+	table.sponsors-table tbody {
+		display: block;
+		width: auto;
+		position: relative;
+		overflow-x: auto;
+		white-space: nowrap;
+	}
+	
+	table.sponsors-table tbody tr {
+		display: inline-block;
+		vertical-align: top;
+	}
+	
+	table.sponsors-table th {
+		display: block;
+	}
+	
+	table.sponsors-table td {
+		display: block;
+		min-height: 4em;
+	}
+	
+	table.sponsors-table tr {
+		border-bottom: none;
+		padding: 0 10px;
+	}
+	
+	table.sponsors-table thead {
+		border: 0;
+		border-right: 1px solid #1d1e22;
+	}
+}

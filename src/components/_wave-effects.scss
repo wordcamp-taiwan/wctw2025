@@ -1,0 +1,80 @@
+// Wave section with animation
+.wave-section {
+  position: relative;
+  overflow: hidden;
+  height: 200px;
+  background: $color-primary;
+
+  &::before {
+    content: "";
+    @include absolute-fill;
+    width: 200%;
+    background: radial-gradient(circle at 50% 50%, #00f7ff44 0%, transparent 70%);
+    @include wave-animation(waveMove, 5s);
+    opacity: 0.6;
+    z-index: 0;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+    color: $color-white;
+  }
+}
+
+// Text wave effect
+.text-wave-effect {
+  font-size: 3rem;
+  font-weight: bold;
+  color: $color-white;
+  @include gradient-text($gradient-wave);
+  background-size: 200% auto;
+  @include wave-animation(wave-text-glow, $duration-fast);
+}
+
+// Advanced wave animation block
+.wp-block-wave-animation {
+  position: relative;
+  overflow: hidden;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 200%;
+    height: 200px;
+    border-radius: 100%;
+    @include wave-animation(wave-animation, $duration-slow);
+  }
+
+  &::before {
+    background-color: #0099ff99;
+    z-index: 10;
+    bottom: -150px;
+    opacity: 0.7;
+  }
+
+  &::after {
+    background-color: #e0f7ffcc;
+    z-index: 11;
+    bottom: -165px;
+    animation-duration: 12s;
+    animation-direction: reverse;
+  }
+}
+
+// Keyframes for wave animations
+@keyframes waveMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes wave-text-glow {
+  to { background-position: -200% center; }
+}
+
+@keyframes wave-animation {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}

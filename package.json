@@ -1,0 +1,14 @@
+{
+  "name": "wctw2025-styles",
+  "version": "1.0.0",
+  "description": "WordCamp Taiwan 2025 活動網站樣式",
+  "main": "style.css",
+  "scripts": {
+    "build": "wp-scripts build",
+    "dev": "wp-scripts start",
+    "watch": "wp-scripts start"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^27.0.0"
+  }
+}

@@ -1,0 +1,61 @@
+// Glass effect mixin
+@mixin glass-effect($opacity: 0.2, $blur: true) {
+  background: rgba(255, 255, 255, $opacity);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: $border-radius-md;
+  box-shadow: $glass-shadow;
+  
+  @if $blur {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+// Gradient text effect
+@mixin gradient-text($gradient: $gradient-primary) {
+  background: $gradient;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+// Wave animation mixin
+@mixin wave-animation($name, $duration: $duration-medium, $direction: normal) {
+  animation: #{$name} $duration linear infinite;
+  animation-direction: $direction;
+}
+
+// Responsive breakpoints
+@mixin respond-above($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin respond-below($breakpoint) {
+  @media (max-width: $breakpoint - 1px) {
+    @content;
+  }
+}
+
+// Text shadow for contrast
+@mixin text-contrast-shadow($color: rgba(0, 20, 40, 0.7)) {
+  text-shadow: 2px 2px 8px $color;
+}
+
+// Flex center
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Position absolute fill
+@mixin absolute-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}

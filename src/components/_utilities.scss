@@ -1,0 +1,31 @@
+// Gradient text utility
+.gradient-text {
+  @include gradient-text();
+}
+
+// Blur overlay
+.blur-overlay {
+  @include glass-effect();
+  padding: $spacing-md;
+}
+
+// Frosted glass effect
+.frosted-glass {
+  @include glass-effect();
+  padding: $spacing-lg;
+  position: relative;
+  z-index: 1;
+}
+
+// Text on scenic backgrounds
+.text-on-scene {
+  color: $color-white;
+  font-weight: bold;
+  @include text-contrast-shadow();
+}
+
+// Text inside frosted glass
+.frosted-glass .text-inside {
+  color: $color-accent;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.5);
+}
