@@ -2,3 +2,22 @@
 .wp-block-site-logo {
 	z-index: 999;
 }
+
+/* 平板以下 (max-width: 768px) */
+@media (max-width: 768px) {
+	.is-layout-flow > .alignright {
+		margin-inline-start: 0;
+	}
+	
+	.menu_picture>.wp-block-column.is-layout-flow:first-of-type {
+		flex-basis: 30% !important;
+	}
+	
+	.menu_picture>.wp-block-column.is-layout-flow:last-of-type {
+		flex-basis: 60% !important;
+	}
+	
+	img.wp-image-857 {
+		margin-top: 4%;
+	}
+}
