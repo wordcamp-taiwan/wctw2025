@@ -10,6 +10,7 @@
 // 2. Base styles (none currently needed)
 
 // 3. Components
+@import 'components/header';
 @import 'components/utilities';
 @import 'components/navigations';
 @import 'components/glass-card';
@@ -18,13 +19,16 @@
 @import 'components/ship-effect';
 @import 'components/sunset-background';
 @import 'components/buttons';
+@import 'components/footer';
 
 // 4. Layout modules
 @import 'layouts/schedule-grid';
 @import 'layouts/sponsors-table';
 
 // 5. Pages (none currently)
+@import 'pages/page-front-page';
 @import 'pages/page-schedule';
 @import 'pages/page-attendees';
+@import 'pages/page-tickets';
 
 // 6. Vendors (none currently)

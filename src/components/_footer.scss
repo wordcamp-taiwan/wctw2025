@@ -1,0 +1,10 @@
+/*社交圖案hover*/
+/* 預設社交圖示樣式 */
+.social-grow .wp-block-social-link a {
+	transition: transform .3s ease;
+}
+
+/* hover 時放大 */
+.social-grow .wp-block-social-link a:hover {
+	transform: scale(1.5);
+}

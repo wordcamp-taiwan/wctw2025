@@ -1,0 +1,17 @@
+/* --- 首頁最新消息區塊 */
+/*最新消息區塊背景顏色*/
+body > div.wp-site-blocks > div:nth-child(4) {
+	background-color: #1E3A8A;
+}
+
+/*最新消息區塊上方留白*/
+body > div.wp-site-blocks > div:nth-child(4) {
+	padding-top: 75px;
+}
+
+/*文字反白*/
+body > div.wp-site-blocks > div:nth-child(4) h2,
+body > div.wp-site-blocks > div:nth-child(4) p,
+body > div.wp-site-blocks > div:nth-child(4) a {
+	color: white;
+}

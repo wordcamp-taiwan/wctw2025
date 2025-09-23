@@ -65,3 +65,15 @@
 		font-size: 14px;
 	}
 }
+
+/*修改footer地址大小*/
+/* 預設導覽選單字體大小 */
+.address-nav a {
+	font-size: 14px;
+}
+
+/* 主選單間距 */
+.wp-block-navigation__container > .wp-block-navigation-item {
+	margin-top: 12px;
+	margin-bottom: 12px;
+}

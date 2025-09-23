@@ -1,3 +1,63 @@
+/* Agenda 樣式 (舊版) */
+.wc-agenda {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 20px 0;
+}
+
+.wc-agenda td, .wc-agenda th {
+	border: 1px solid #ccc;
+	padding: 12px;
+	text-align: center;
+/* 水平置中 */
+	vertical-align: middle;
+/* 垂直置中 */
+}
+
+.wc-agenda thead th {
+	background-color: #1E3A8A;
+/* WordCamp 主色調 */
+	vertical-align: middle;
+}
+
+.wc-agenda tbody tr:nth-child(even) {
+/*   background-color: #f8f8f8; */
+	vertical-align: middle;
+}
+
+.wc-agenda tbody td {
+	vertical-align: middle;
+}
+
+.wc-agenda .textalign {
+	text-align: left;
+}
+
+/* 顏色 */
+.wc-agenda .white {
+	color: var(--white-0);
+}
+
+.wc-agenda .sea {
+	color: var(--Primary-1);
+}
+
+.wc-agenda .sky {
+	color: var(--Primary-2);
+}
+
+.wc-agenda .building {
+	color: var(--Primary-3);
+}
+
+.wc-agenda .building-bgcolor {
+	background-color: var(--Primary-3);
+}
+
+.wc-agenda .sunlight {
+	color: var(--Primary-4);
+}
+
 /*議程頁面*/
 span.wordcamp-schedule__column-header {
 	font-size: medium;
@@ -47,10 +107,8 @@ dl.wordcamp-schedule__session-category dd::after {
 
 @supports (display:grid) {
 	@media screen and (min-width: 550px) {
-	body:not(.block-editor-page) .wordcamp-schedule:not(.is-style-single-column-layout) .wordcamp-schedule__session.is-spanning-some-tracks {
-		text-align: left;
+		body:not(.block-editor-page) .wordcamp-schedule:not(.is-style-single-column-layout) .wordcamp-schedule__session.is-spanning-some-tracks {
+			text-align: left;
+		}
 	}
-}
-
-	
 }

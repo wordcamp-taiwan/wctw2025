@@ -1,0 +1,42 @@
+/* Camptix 樣式 */
+table.tix_tickets_table.tix-tickets-list {
+	width: 100%;
+}
+
+.tix_tickets_table thead tr th,
+.tix-ticket-form thead tr th {
+	background: #1e3a8a;
+	color: #fff;
+	padding: 4px 8px;
+}
+
+.tix_tickets_table tbody tr td {
+	padding: 4px 8px;
+	text-align: center;
+}
+
+.tix_tickets_table tbody tr th {
+	padding: 4px 8px;
+	text-align: left;
+}
+
+.tix-js input[type="submit"] {
+	appearance: none;
+	border: 1px solid;
+	padding: 4px 32px;
+	border-radius: 4px;
+}
+
+table.tix_tickets_table.tix-order-summary,
+table.tix-ticket-form {
+	width: 100%;
+}
+
+.tix_tickets_table.tix-attendee-form tr th,
+.tix_tickets_table.tix-attendee-form tr td {
+	padding: 16px 8px;
+}
+
+.tix_tickets_table.tix-attendee-form tbody tr td {
+	text-align: left;
+}
