@@ -16,11 +16,14 @@
 @import 'components/kaohsiung-scene';
 @import 'components/ship-effect';
 @import 'components/sunset-background';
+@import 'components/buttons';
 
 // 4. Layout modules
 @import 'layouts/schedule-grid';
 @import 'layouts/sponsors-table';
 
 // 5. Pages (none currently)
+@import 'pages/page-schedule';
+@import 'pages/page-attendees';
 
 // 6. Vendors (none currently)

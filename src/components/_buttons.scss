@@ -1,0 +1,13 @@
+/* --- 按鈕樣式調整 */
+.wp-block-buttons .wp-block-button__link {
+	border-radius: 20px;
+	border-width: 1px !important;
+	padding: 15px 30px !important;
+}
+
+/* CTA Pattern */
+@media screen and (min-width: 765px ) {
+	.wctw-cta-pattern .wp-block-buttons .wp-block-button {
+		flex-basis: 50%;
+	}
+}

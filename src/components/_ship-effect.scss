@@ -1,11 +1,11 @@
-// WCTW Ship floating effect
+/* 3. 輪船的容器 (套用在「間距」區塊) */
 .wctw-ship-effect {
   position: relative;
   height: 300px;
   z-index: 10;
   @include wave-animation(ship-float, $duration-ship, normal);
 
-  // Ship hull
+  /* 4. 輪船的船身 (Hull) - 使用 ::before */
   &::before {
     content: '';
     position: absolute;

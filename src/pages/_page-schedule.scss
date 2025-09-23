@@ -1,0 +1,56 @@
+/*議程頁面*/
+span.wordcamp-schedule__column-header {
+	font-size: medium;
+}
+
+/* 議程表樣式 */
+dl.wordcamp-schedule__session-category dd {
+	background: var(--wp--preset--color--custom);
+	padding: 4px 8px;
+	font-style: normal;
+	border-radius: 4px;
+	color: #fff;
+}
+
+dl.wordcamp-schedule__session-category {
+	display: flex;
+	gap: 8px;
+}
+
+dl.wordcamp-schedule__session-category dd::after {
+	content: "";
+}
+
+.wordcamp-schedule.cd-schedule .wordcamp-schedule__column-header {
+	background-color: var(--wp--preset--color--accent-4) !important;
+	color: #fff;
+}
+
+.wordcamp-schedule.cd-schedule .wordcamp-schedule__date::after {
+	content: ' 12:00-18:00 共創日 (Contributor Day) | 亞灣新創園';
+}
+
+@media screen and (max-width: 765px ) {
+	.wordcamp-schedule .wordcamp-schedule__date::after {
+		display: block;
+	}
+}
+
+.wordcamp-schedule.session-schedule .wordcamp-schedule__column-header {
+	background-color: var(--wp--preset--color--custom) !important;
+	color: #fff;
+}
+
+.wordcamp-schedule.session-schedule .wordcamp-schedule__date::after {
+	content: ' 08:30-17:00 研討會 (Conference Day) | 高雄展覽館';
+}
+
+@supports (display:grid) {
+	@media screen and (min-width: 550px) {
+	body:not(.block-editor-page) .wordcamp-schedule:not(.is-style-single-column-layout) .wordcamp-schedule__session.is-spanning-some-tracks {
+		text-align: left;
+	}
+}
+
+	
+}

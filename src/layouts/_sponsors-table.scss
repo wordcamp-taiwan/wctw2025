@@ -1,72 +1,190 @@
-// Sponsors table layout
-table.sponsors-table {
-  tr td, 
-  tr th {
-    text-align: center;
-  }
+/*
+ * WordCamp Taiwan Sponsorship Tiers Styles (Final Version)
+ * This version is designed to be safe and avoid conflicts with WordPress themes.
+ * It only contains styles for the .wctw-sponsorship-container block.
+*/
+
+/* --- Main Container --- */
+.wctw-sponsorship-container {
+    background: #f8fafc;
+    color: #1e3a8a;
+    padding: 20px 0;
+    font-family: sans-serif; /* Inherit theme font */
 }
 
-table {
-  border-collapse: collapse;
+/* Universal box-sizing for consistency */
+.wctw-sponsorship-container *,
+.wctw-sponsorship-container *::before,
+.wctw-sponsorship-container *::after {
+    box-sizing: border-box;
 }
 
-// Responsive sponsors table
-@include respond-below($breakpoint-desktop) {
-  table.sponsors-table {
+/* --- Layout --- */
+.wctw-sponsorship-container .container {
     width: 100%;
-    border-collapse: collapse;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.wctw-sponsorship-container .page-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: #bee9e8;
+    border-radius: 20px;
+    border: 2px solid #5fa8d3;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.wctw-sponsorship-container .ocean-title {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #1b4965;
+    margin-bottom: 10px;
+}
+
+.wctw-sponsorship-container .subtitle {
+    font-size: 1.3rem;
+    color: #62b6cb;
+    font-style: italic;
+}
+
+/* --- Table Styles --- */
+.wctw-sponsorship-container .table-container {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 2px solid #cae9ff;
+    overflow-x: auto;
+}
+
+.wctw-sponsorship-container .sponsor-table {
+    width: 100%;
+    border-collapse: separate;
     border-spacing: 0;
-    display: block;
-    position: relative;
+    font-size: 1rem;
+}
 
-    td:empty:before {
-      content: "\00a0";
+.wctw-sponsorship-container .sponsor-table th,
+.wctw-sponsorship-container .sponsor-table td {
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    line-height: 1.5;
+}
+
+.wctw-sponsorship-container .sponsor-table th {
+    background: #1b4965;
+    color: white;
+    font-weight: bold;
+}
+
+.wctw-sponsorship-container .plan-header {
+    background: #1b4965 !important;
+    font-size: 1.2rem;
+    border-top-left-radius: 15px;
+}
+
+.wctw-sponsorship-container .tier-name {
+    font-size: 1.1rem;
+}
+
+.wctw-sponsorship-container .tier-name.sailboat { background: #cae9ff; color: #1b4965; }
+.wctw-sponsorship-container .tier-name.yacht { background: #bee9e8; color: #1b4965; }
+.wctw-sponsorship-container .tier-name.ferry { background: #5fa8d3; color: white; }
+.wctw-sponsorship-container .tier-name.cargo { background: #62b6cb; color: white; }
+.wctw-sponsorship-container .tier-name.cruise { 
+    background: #1b4965;
+    color: white;
+    border-top-right-radius: 15px;
+}
+
+.wctw-sponsorship-container .price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    background: #bee9e8;
+    color: #1b4965;
+}
+
+.wctw-sponsorship-container .sponsor-table tbody tr {
+    background: #f0f9ff;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.wctw-sponsorship-container .sponsor-table tbody tr:hover {
+    background: #e0f2f1;
+    transform: scale(1.01);
+}
+
+.wctw-sponsorship-container .feature-name {
+    background: #ffba08 !important;
+    color: #022f40;
+    font-weight: 600;
+    text-align: left;
+    padding-left: 25px;
+    border-left: 4px solid #dab785;
+}
+
+.wctw-sponsorship-container .feature-value {
+    background: white;
+    color: #1b4965;
+    font-weight: 500;
+}
+
+.wctw-sponsorship-container .feature-value.included {
+    color: #10b981;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.wctw-sponsorship-container .feature-value.excluded {
+    color: #ef4444;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.wctw-sponsorship-container .sponsor-table tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 15px;
+}
+
+.wctw-sponsorship-container .sponsor-table tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 15px;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .wctw-sponsorship-container .ocean-title {
+        font-size: 2rem;
     }
-
-    th,
-    td {
-      margin: 0;
-      vertical-align: top;
+    .wctw-sponsorship-container .container,
+    .wctw-sponsorship-container .table-container {
+        padding: 15px;
     }
-
-    thead {
-      display: block;
-      float: left;
-      border: 0;
-      border-right: 1px solid $color-gray-dark;
-
-      tr {
-        display: block;
-        padding: 0 5px 0 0;
-
-        th::before {
-          content: "\00a0";
-        }
-      }
+    .wctw-sponsorship-container .page-header {
+        padding: 20px;
     }
-
-    tbody {
-      display: block;
-      width: auto;
-      position: relative;
-      overflow-x: auto;
-      white-space: nowrap;
-
-      tr {
-        display: inline-block;
-        vertical-align: top;
-        border-bottom: none;
-        padding: 0 10px;
-      }
+    .wctw-sponsorship-container .sponsor-table {
+        min-width: 800px;
     }
-
-    th {
-      display: block;
+    .wctw-sponsorship-container .sponsor-table th,
+    .wctw-sponsorship-container .sponsor-table td {
+        padding: 8px 4px;
+        font-size: 0.9rem;
     }
+}
 
-    td {
-      display: block;
-      min-height: 4em;
+@media (max-width: 480px) {
+    .wctw-sponsorship-container .ocean-title {
+        font-size: 1.5rem;
     }
-  }
+    .wctw-sponsorship-container .subtitle {
+        font-size: 1rem;
+    }
+    .wctw-sponsorship-container .sponsor-table th,
+    .wctw-sponsorship-container .sponsor-table td {
+        padding: 6px 2px;
+        font-size: 0.8rem;
+    }
 }
